@@ -1,1 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حلقات النخبة | نظام حجز الأدوار</title>
 
+    <!-- أيقونة الموقع (Favicon): مسجد إسلامي باللونين الزمردي والذهبي -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23fbfaf5' stroke='%23c8a24b' stroke-width='4'/%3E%3Cg fill='%23064e3b'%3E%3Cpath d='M50 28c-14 0-24 12-24 25h48c0-13-10-25-24-25z'/%3E%3Crect x='22' y='53' width='56' height='27' rx='2'/%3E%3Crect x='14' y='34' width='7' height='46' rx='1'/%3E%3Cpolygon points='17.5,20 12,34 23,34' fill='%23c8a24b'/%3E%3Crect x='79' y='34' width='7' height='46' rx='1'/%3E%3Cpolygon points='82.5,20 77,34 88,34' fill='%23c8a24b'/%3E%3C/g%3E%3Cpath d='M50 11a6.5 6.5 0 1 0 4.8 10.9A5.2 5.2 0 1 1 50 11z' fill='%23c8a24b'/%3E%3Crect x='49' y='21' width='2' height='8' fill='%23c8a24b'/%3E%3Cpath d='M43 80V67a7 7 0 0 1 14 0v13z' fill='%23fbfaf5' stroke='%23c8a24b' stroke-width='2'/%3E%3C/svg%3E">
+
+    <!-- خطوط عربية: Tajawal للواجهة وAmiri للآية الكريمة والعناوين -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #fbfaf5;
+            color: #0f291e;
+        }
+
+        /* خلفية كريمية دافئة بزخرفة النجمة الإسلامية الثمانية الناعمة بالذهبي المعتق */
+        .bg-islamic-cream {
+            background-color: #fbfaf5;
+            background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c8a24b' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M48 8l10.5 29.5L88 48l-29.5 10.5L48 88 37.5 58.5 8 48l29.5-10.5z'/%3E%3Ccircle cx='48' cy='48' r='10' stroke='%23065f46' stroke-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .font-quran {
+            font-family: 'Amiri', serif;
+        }
+
+        .royal-header {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            border-bottom: 2px solid #c8a24b;
+        }
+
+        .luxury-card {
+            background-color: #ffffff;
+            border: 1px solid #e6dec8;
+            box-shadow: 0 10px 30px -12px rgba(6, 78, 59, 0.08), 0 4px 12px -4px rgba(180, 83, 9, 0.05);
+        }
+
+        .gold-divider-line {
+            background: linear-gradient(90deg, transparent, #c8a24b, transparent);
+            height: 1px;
+        }
+
+        .verse-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+        .verse-ornament::before,
+        .verse-ornament::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            max-width: 48px;
+            background: linear-gradient(90deg, transparent, #c8a24b, transparent);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ضمان وضوح جميع حقول الإدخال والقوائم المنسدلة بخلفية بيضاء ونص داكن */
+        input, select, textarea {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #d6ceba;
+        }
+        input::placeholder {
+            color: #64748b !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #047857 !important;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+        }
+    </style>
+</head>
+<body class="bg-islamic-cream text-[#0f291e] min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي الملكي (أخضر زمردي متدرج مع حد ذهبي سفلي رقيق) -->
+    <header class="royal-header sticky top-0 z-30 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <!-- شعار المسجد الإسلامي في الهيدر -->
+                    <div class="w-12 h-12 rounded-2xl bg-[#fbfaf5] border border-[#c8a24b]/80 flex items-center justify-center shrink-0 shadow-sm p-1.5 overflow-hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full" aria-label="شعار حلقات النخبة">
+                            <g fill="#064e3b">
+                                <path d="M50 28c-14 0-24 12-24 25h48c0-13-10-25-24-25z"/>
+                                <rect x="22" y="53" width="56" height="27" rx="2"/>
+                                <rect x="14" y="34" width="7" height="46" rx="1"/>
+                                <polygon points="17.5,20 12,34 23,34" fill="#c8a24b"/>
+                                <rect x="79" y="34" width="7" height="46" rx="1"/>
+                                <polygon points="82.5,20 77,34 88,34" fill="#c8a24b"/>
+                            </g>
+                            <path d="M50 11a6.5 6.5 0 1 0 4.8 10.9A5.2 5.2 0 1 1 50 11z" fill="#c8a24b"/>
+                            <rect x="49" y="21" width="2" height="8" fill="#c8a24b"/>
+                            <path d="M43 80V67a7 7 0 0 1 14 0v13z" fill="#fbfaf5" stroke="#c8a24b" stroke-width="2"/>
+                            <rect x="10" y="80" width="80" height="4" rx="2" fill="#c8a24b"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="font-quran font-bold text-xl sm:text-2xl text-white leading-tight truncate">حلقات النخبة</h1>
+                        <p class="font-quran text-xs sm:text-sm font-bold text-[#fde68a] leading-snug truncate">
+                            ﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾
+                        </p>
+                    </div>
+                </div>
+
+                <!-- معلومات المستخدم وزر الخروج -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <div id="headerUserInfo" class="hidden sm:flex flex-col items-end text-left ml-1">
+                        <span id="headerUserName" class="text-xs font-extrabold text-white leading-tight"></span>
+                        <span id="headerUserRole" class="text-[11px] font-bold text-[#fde68a]"></span>
+                    </div>
+
+                    <button type="button" onclick="toggleSound()" id="soundBtn"
+                        class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#fde68a] border border-[#c8a24b]/40 transition-colors"
+                        title="تفعيل أو كتم صوت التنبيه">
+                        <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button type="button" onclick="handleLogout()" id="logoutBtn"
+                        class="hidden items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/95 hover:bg-white text-[#064e3b] font-bold text-xs sm:text-sm border border-[#c8a24b]/60 shadow-sm transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">تسجيل الخروج</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 sm:px-6 py-8">
+
+        <!-- 1. شاشة تسجيل الدخول (بطاقة واحدة بيضاء نقية بدون أي حسابات ظاهرة) -->
+        <section id="loginView" class="flex items-center justify-center py-6 sm:py-12">
+            <div class="w-full max-w-md luxury-card rounded-3xl overflow-hidden border-t-4 border-t-[#c8a24b]">
+                <div class="p-7 sm:p-9">
+                    <div class="text-center mb-7">
+                        <!-- شعار المسجد الإسلامي في شاشة تسجيل الدخول -->
+                        <div class="w-28 h-28 rounded-3xl bg-[#fbfaf5] flex items-center justify-center mx-auto mb-4 shadow-md border-2 border-[#c8a24b]/80 p-3 overflow-hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full" aria-label="شعار حلقات النخبة">
+                                <g fill="#064e3b">
+                                    <path d="M50 28c-14 0-24 12-24 25h48c0-13-10-25-24-25z"/>
+                                    <rect x="22" y="53" width="56" height="27" rx="2"/>
+                                    <rect x="14" y="34" width="7" height="46" rx="1"/>
+                                    <polygon points="17.5,20 12,34 23,34" fill="#c8a24b"/>
+                                    <rect x="79" y="34" width="7" height="46" rx="1"/>
+                                    <polygon points="82.5,20 77,34 88,34" fill="#c8a24b"/>
+                                </g>
+                                <path d="M50 11a6.5 6.5 0 1 0 4.8 10.9A5.2 5.2 0 1 1 50 11z" fill="#c8a24b"/>
+                                <rect x="49" y="21" width="2" height="8" fill="#c8a24b"/>
+                                <path d="M43 80V67a7 7 0 0 1 14 0v13z" fill="#fbfaf5" stroke="#c8a24b" stroke-width="2"/>
+                                <rect x="10" y="80" width="80" height="4" rx="2" fill="#c8a24b"/>
+                            </svg>
+                        </div>
+                        <h2 class="font-quran text-3xl font-bold text-[#064e3b]">حلقات النخبة</h2>
+                        <div class="verse-ornament mt-2">
+                            <p class="font-quran text-lg sm:text-xl font-bold text-[#a16207]">
+                                ﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾
+                            </p>
+                        </div>
+                        <p class="text-sm text-[#475569] mt-3">أدخل كود حسابك للدخول إلى النظام</p>
+                    </div>
+
+                    <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                        <div>
+                            <label for="loginCodeInput" class="block text-sm font-bold text-[#0f291e] mb-2">كود الحساب</label>
+                            <input type="text" id="loginCodeInput" required autocomplete="off" dir="ltr" placeholder="••••"
+                                class="w-full px-4 py-4 rounded-2xl bg-white border-2 border-[#d6ceba] text-center text-2xl font-extrabold tracking-widest text-[#0f172a] uppercase transition-all">
+                        </div>
+
+                        <div id="loginError" class="hidden text-center text-sm font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl py-2.5 px-3"></div>
+
+                        <button type="submit"
+                            class="w-full py-4 rounded-2xl bg-gradient-to-l from-[#064e3b] to-[#065f46] hover:from-[#047857] hover:to-[#065f46] text-white font-extrabold text-lg shadow-md border border-[#c8a24b]/50 transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
+                            <i class="fa-solid fa-right-to-bracket text-[#fde68a]"></i>
+                            <span>دخول</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. واجهة الطالب -->
+        <section id="studentView" class="hidden space-y-6">
+            <!-- بطاقة الترحيب وحجز الدور -->
+            <div class="luxury-card rounded-3xl overflow-hidden border-t-4 border-t-[#c8a24b]">
+                <div class="p-6 sm:p-7 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#e6dec8]">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#064e3b] to-[#065f46] text-[#fde68a] flex items-center justify-center text-xl shrink-0 border border-[#c8a24b]/50">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-[#475569]">أهلاً بك</p>
+                                <h2 id="studentNameDisplay" class="text-xl font-extrabold text-[#0f291e]">---</h2>
+                            </div>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-[#fffbeb] text-[#a16207] border border-[#e6dec8] text-xs font-extrabold" dir="ltr">
+                            <i class="fa-solid fa-key ml-1 text-[#c8a24b]"></i><span id="studentCodeDisplay">----</span>
+                        </span>
+                    </div>
+
+                    <!-- منطقة زر الحجز أو بطاقة التذكرة الرقمية النشطة -->
+                    <div id="studentBookingStatus" class="mb-1"></div>
+                    <div id="studentBookingArea"></div>
+                </div>
+            </div>
+
+            <!-- جدول ترتيب الأدوار -->
+            <div class="luxury-card rounded-3xl p-6">
+                <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-[#e6dec8]">
+                    <h3 class="font-extrabold text-lg text-[#064e3b] flex items-center gap-2">
+                        <i class="fa-solid fa-list-ol text-[#c8a24b]"></i>
+                        <span>جدول ترتيب الأدوار</span>
+                    </h3>
+                    <span id="studentQueueCount" class="px-3 py-1 rounded-full bg-[#fffbeb] text-[#a16207] border border-[#e6dec8] text-xs font-bold">0 دور</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse min-w-[440px]">
+                        <thead class="bg-[#fbfaf5] text-[#0f291e] text-xs border-b border-[#e6dec8]">
+                            <tr>
+                                <th class="p-3 rounded-tr-xl font-extrabold">رقم الدور</th>
+                                <th class="p-3 font-extrabold">اسم الطالب</th>
+                                <th class="p-3 font-extrabold">وقت الحجز</th>
+                                <th class="p-3 rounded-tl-xl font-extrabold">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentQueueBody" class="divide-y divide-[#efeadd] text-sm text-[#0f291e]"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. واجهة الإدارة والمحررين -->
+        <section id="adminView" class="hidden space-y-6">
+            <!-- شريط الإحصائيات السريعة -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="luxury-card p-5 rounded-2xl flex items-center justify-between border-r-4 border-r-[#064e3b]">
+                    <div>
+                        <p class="text-xs font-bold text-[#475569]">إجمالي الأدوار</p>
+                        <p id="statTotal" class="text-3xl font-extrabold text-[#064e3b] mt-1">0</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-[#ecfdf5] text-[#064e3b] flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                </div>
+                <div class="luxury-card p-5 rounded-2xl flex items-center justify-between border-r-4 border-r-[#c8a24b]">
+                    <div>
+                        <p class="text-xs font-bold text-[#475569]">بالانتظار</p>
+                        <p id="statWaiting" class="text-3xl font-extrabold text-[#b45309] mt-1">0</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-[#fffbeb] text-[#b45309] flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                </div>
+                <div class="luxury-card p-5 rounded-2xl flex items-center justify-between border-r-4 border-r-[#047857]">
+                    <div>
+                        <p class="text-xs font-bold text-[#475569]">مكتمل</p>
+                        <p id="statCompleted" class="text-3xl font-extrabold text-[#047857] mt-1">0</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-xl bg-[#ecfdf5] text-[#047857] flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويبات لوحة الإدارة -->
+            <div class="flex gap-2 bg-white p-2 rounded-2xl border border-[#e6dec8] shadow-sm w-fit">
+                <button type="button" onclick="switchAdminTab('queue')" id="adminTab-queue"
+                    class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-gradient-to-l from-[#064e3b] to-[#065f46] text-white border border-[#c8a24b]/40">
+                    <i class="fa-solid fa-list-ol ml-1.5 text-[#fde68a]"></i> إدارة الطابور
+                </button>
+                <button type="button" onclick="switchAdminTab('accounts')" id="adminTab-accounts"
+                    class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-[#fbfaf5] text-[#0f291e] hover:bg-[#ecfdf5]">
+                    <i class="fa-solid fa-users-gear ml-1.5 text-[#c8a24b]"></i> إدارة الحسابات
+                </button>
+            </div>
+
+            <!-- لوحة التحكم في وقت الحجز (خاصة بالإداري فقط وتُخفى عن المعلم والطلاب) -->
+            <div id="adminBookingControlCard" class="hidden luxury-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-[#c8a24b]">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[#e6dec8]">
+                    <h3 class="font-extrabold text-base sm:text-lg text-[#064e3b] flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-[#c8a24b]"></i>
+                        <span>التحكم في وقت الحجز</span>
+                    </h3>
+                    <span id="adminBookingLiveBadge" class="px-3 py-1 rounded-full text-xs font-bold border"></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button type="button" onclick="setBookingMode('auto')" id="bookingModeBtn-auto"
+                        class="py-3 px-4 rounded-xl font-bold text-sm border transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calendar-clock"></i>
+                        <span>تلقائي (5 م – 10 م)</span>
+                    </button>
+                    <button type="button" onclick="setBookingMode('open')" id="bookingModeBtn-open"
+                        class="py-3 px-4 rounded-xl font-bold text-sm border transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock-open"></i>
+                        <span>فتح الحجز الآن</span>
+                    </button>
+                    <button type="button" onclick="setBookingMode('closed')" id="bookingModeBtn-closed"
+                        class="py-3 px-4 rounded-xl font-bold text-sm border transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>تقفيل الحجز الآن</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- تبويب إدارة الطابور -->
+            <div id="adminPanel-queue" class="space-y-6">
+                <div class="luxury-card rounded-3xl overflow-hidden border-t-4 border-t-[#c8a24b]">
+                    <div class="p-6 space-y-5">
+                        <div class="bg-[#fbf9f2] border border-[#e6dec8] rounded-2xl p-6 text-center">
+                            <p class="text-xs font-bold text-[#a16207] mb-1">الدور الجاري الآن</p>
+                            <p id="adminCurrentNum" class="text-5xl font-extrabold text-[#064e3b] my-1">---</p>
+                            <p id="adminCurrentName" class="text-lg font-bold text-[#0f291e]">لا يوجد طالب قيد التسميع</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="callNext()"
+                                class="py-3.5 px-4 rounded-xl bg-gradient-to-l from-[#064e3b] to-[#065f46] hover:from-[#047857] hover:to-[#065f46] text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-colors border border-[#c8a24b]/50">
+                                <i class="fa-solid fa-bullhorn text-[#fde68a]"></i> استدعاء التالي
+                            </button>
+                            <button type="button" onclick="completeCurrent()"
+                                class="py-3.5 px-4 rounded-xl bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#064e3b] border border-[#a7f3d0] font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-solid fa-check-double"></i> إتمام
+                            </button>
+                            <button type="button" onclick="returnCurrentToWaiting()"
+                                class="py-3.5 px-4 rounded-xl bg-[#fffbeb] hover:bg-[#fef3c7] text-[#b45309] border border-[#fde68a] font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-solid fa-rotate-right"></i> إعادة للانتظار
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة حجز دور لطالب (متاحة للمعلم والإداري في أي وقت) -->
+                <div class="luxury-card rounded-3xl p-6 border-t-4 border-t-[#065f46]">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#e6dec8]">
+                        <h3 class="font-extrabold text-lg text-[#064e3b] flex items-center gap-2">
+                            <i class="fa-solid fa-user-plus text-[#c8a24b]"></i>
+                            <span>حجز دور لطالب</span>
+                        </h3>
+                        <span class="px-3 py-1 rounded-full bg-[#ecfdf5] text-[#065f46] border border-[#a7f3d0] text-xs font-bold">
+                            متاح في أي وقت للمعلم والإدارة
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                        <div class="sm:col-span-8">
+                            <label for="teacherStudentSelect" class="block text-xs font-bold text-[#0f291e] mb-1.5">اختر الطالب</label>
+                            <select id="teacherStudentSelect"
+                                class="w-full px-3.5 py-3 rounded-xl bg-white border border-[#d6ceba] text-sm font-bold text-[#0f172a]">
+                                <option value="">-- اختر طالباً من القائمة --</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-4">
+                            <button type="button" onclick="bookTurnForStudent()"
+                                class="w-full py-3 px-4 rounded-xl bg-gradient-to-l from-[#064e3b] to-[#065f46] hover:from-[#047857] hover:to-[#065f46] text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-colors border border-[#c8a24b]/50 shadow-sm active:scale-[0.98]">
+                                <i class="fa-solid fa-ticket text-[#fde68a]"></i>
+                                <span>حجز دور للطالب</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول إدارة الطابور التفصيلي (يظهر للمعلم والإداري) -->
+                <div class="luxury-card rounded-3xl p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#e6dec8]">
+                        <h3 class="font-extrabold text-lg text-[#064e3b] flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-[#c8a24b]"></i>
+                            <span>قائمة الأدوار الحالية</span>
+                        </h3>
+                        <button type="button" onclick="openConfirmModal('clear_queue')"
+                            class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs flex items-center gap-1.5 transition-colors">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>تصفير الطابور</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse min-w-[540px]">
+                            <thead class="bg-[#fbfaf5] text-[#0f291e] text-xs border-b border-[#e6dec8]">
+                                <tr>
+                                    <th class="p-3 rounded-tr-xl font-extrabold">رقم الدور</th>
+                                    <th class="p-3 font-extrabold">اسم الطالب</th>
+                                    <th class="p-3 font-extrabold">وقت الحجز</th>
+                                    <th class="p-3 font-extrabold">الحالة</th>
+                                    <th class="p-3 rounded-tl-xl text-center font-extrabold">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminQueueBody" class="divide-y divide-[#efeadd] text-sm text-[#0f291e]"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويب إدارة الحسابات (مقتصر على الإداري 9000 / ADMIN فقط ومخفي تماماً عن المعلم) -->
+            <div id="adminPanel-accounts" class="hidden space-y-6">
+                <!-- نموذج إضافة حساب جديد -->
+                <div class="luxury-card rounded-3xl p-6 border-t-4 border-t-[#c8a24b]">
+                    <h3 class="font-extrabold text-lg text-[#064e3b] mb-4 pb-3 border-b border-[#e6dec8] flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus text-[#c8a24b]"></i>
+                        <span>إضافة حساب جديد</span>
+                    </h3>
+                    <form onsubmit="handleAddAccount(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                        <div class="sm:col-span-4">
+                            <label for="newAccName" class="block text-xs font-bold text-[#0f291e] mb-1.5">الاسم</label>
+                            <input type="text" id="newAccName" required placeholder="مثال: خالد العتيبي"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#d6ceba] text-sm font-bold text-[#0f172a]">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label for="newAccCode" class="block text-xs font-bold text-[#0f291e] mb-1.5">الكود</label>
+                            <input type="text" id="newAccCode" required dir="ltr" placeholder="مثال: 1044"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#d6ceba] text-sm font-bold text-[#0f172a] uppercase">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label for="newAccPerm" class="block text-xs font-bold text-[#0f291e] mb-1.5">الصلاحية</label>
+                            <select id="newAccPerm"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#d6ceba] text-sm font-bold text-[#0f172a]">
+                                <option value="book_only">حجز فقط (طالب)</option>
+                                <option value="queue_only">التحكم بالدور فقط (معلم)</option>
+                                <option value="edit_and_book">تحكم كامل (إداري)</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button type="submit"
+                                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-[#064e3b] to-[#065f46] hover:from-[#047857] hover:to-[#065f46] text-white font-extrabold text-sm border border-[#c8a24b]/50 transition-colors">
+                                إضافة
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- جدول قائمة الحسابات -->
+                <div class="luxury-card rounded-3xl p-6">
+                    <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-[#e6dec8]">
+                        <h3 class="font-extrabold text-lg text-[#064e3b]">قائمة الحسابات</h3>
+                        <span id="accountsCountBadge" class="px-3 py-1 rounded-full bg-[#fffbeb] text-[#a16207] border border-[#e6dec8] text-xs font-bold">0 حساب</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse min-w-[540px]">
+                            <thead class="bg-[#fbfaf5] text-[#0f291e] text-xs border-b border-[#e6dec8]">
+                                <tr>
+                                    <th class="p-3 rounded-tr-xl font-extrabold">الاسم</th>
+                                    <th class="p-3 font-extrabold">الكود</th>
+                                    <th class="p-3 font-extrabold">الصلاحية</th>
+                                    <th class="p-3 rounded-tl-xl text-center font-extrabold">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accountsTableBody" class="divide-y divide-[#efeadd] text-sm text-[#0f291e]"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة التأكيد الفاتحة -->
+    <div id="confirmModal" class="fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="luxury-card rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center border-t-4 border-t-[#c8a24b]">
+            <div class="w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center text-2xl mx-auto mb-4 border border-red-200">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirmModalTitle" class="font-extrabold text-xl text-[#0f291e] mb-2">تأكيد الإجراء</h3>
+            <p id="confirmModalText" class="text-sm text-[#475569] mb-6"></p>
+            <div class="flex gap-3">
+                <button type="button" onclick="executeConfirm()"
+                    class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-colors">
+                    نعم، تأكيد
+                </button>
+                <button type="button" onclick="closeConfirmModal()"
+                    class="flex-1 py-3 rounded-xl bg-[#fbfaf5] hover:bg-[#e6dec8]/50 text-[#0f291e] border border-[#d6ceba] font-bold text-sm transition-colors">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار عائم (Toast) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#064e3b] text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm flex items-center gap-2 border border-[#c8a24b]/60 opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-[#fde68a]"></i>
+        <span id="toastMsg">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- تذييل فاتح -->
+    <footer class="py-5 text-center text-xs font-medium text-[#475569] border-t border-[#e6dec8] bg-white/90">
+        <span class="font-quran font-bold text-[#064e3b] text-sm">حلقات النخبة</span>
+        <span class="mx-2 text-[#c8a24b]">✦</span>
+        <span>مبادرة أسرة البيان</span>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'elite_queue_clean_v2';
+        const SESSION_KEY = 'halaqat_al_nukhba_session_v1';
+
+        const DEFAULT_ACCOUNTS = [
+            { code: '9000', name: 'المدير العام', role: 'admin', permission: 'edit_and_book' },
+            { code: '8181', name: 'معلم الحلقة', role: 'teacher', permission: 'queue_only' },
+            { code: '1001', name: 'يزن السياري', role: 'student', permission: 'book_only' },
+            { code: '1002', name: 'يوسف خياط', role: 'student', permission: 'book_only' },
+            { code: '1003', name: 'عماد القطب', role: 'student', permission: 'book_only' },
+            { code: '1004', name: 'إلياس الغامدي', role: 'student', permission: 'book_only' },
+            { code: '1005', name: 'بشار نصر', role: 'student', permission: 'book_only' },
+            { code: '1006', name: 'عبدالعزيز الشهري', role: 'student', permission: 'book_only' },
+            { code: '1007', name: 'عمر الجيلاني', role: 'student', permission: 'book_only' },
+            { code: '1008', name: 'هتان الشهري', role: 'student', permission: 'book_only' },
+            { code: '1009', name: 'عبدالرحمن قطب', role: 'student', permission: 'book_only' },
+            { code: '1010', name: 'أنس ابو الهنود', role: 'student', permission: 'book_only' },
+            { code: '1011', name: 'معاذ القحطاني', role: 'student', permission: 'book_only' },
+            { code: '1012', name: 'الفيصل عارف', role: 'student', permission: 'book_only' },
+            { code: '1013', name: 'جود واعظ', role: 'student', permission: 'book_only' },
+            { code: '1014', name: 'محمد الناجم', role: 'student', permission: 'book_only' },
+            { code: '1015', name: 'عبدالرحمن العمودي', role: 'student', permission: 'book_only' },
+            { code: '1016', name: 'فؤاد مرسال', role: 'student', permission: 'book_only' },
+            { code: '1017', name: 'أحمد إسلام', role: 'student', permission: 'book_only' },
+            { code: '1018', name: 'عمر الهلالي', role: 'student', permission: 'book_only' },
+            { code: '1019', name: 'عمر شبكشي', role: 'student', permission: 'book_only' },
+            { code: '1020', name: 'محمد فياض', role: 'student', permission: 'book_only' },
+            { code: '1021', name: 'الباسل الجعيد', role: 'student', permission: 'book_only' },
+            { code: '1022', name: 'محمد قطب', role: 'student', permission: 'book_only' },
+            { code: '1023', name: 'فهد عصر', role: 'student', permission: 'book_only' },
+            { code: '1024', name: 'يزن شما', role: 'student', permission: 'book_only' },
+            { code: '1025', name: 'أحمد الشبكة', role: 'student', permission: 'book_only' },
+            { code: '1026', name: 'عصام كوثر', role: 'student', permission: 'book_only' },
+            { code: '1027', name: 'خالد الحرورة', role: 'student', permission: 'book_only' },
+            { code: '1028', name: 'يامن الدين', role: 'student', permission: 'book_only' },
+            { code: '1029', name: 'محمد عناية', role: 'student', permission: 'book_only' },
+            { code: '1030', name: 'عبدالعزيز قمصاني', role: 'student', permission: 'book_only' },
+            { code: '1031', name: 'سلمان جلال', role: 'student', permission: 'book_only' },
+            { code: '1032', name: 'خالد الغامدي', role: 'student', permission: 'book_only' },
+            { code: '1033', name: 'عبدالعزيز الطويرقي', role: 'student', permission: 'book_only' },
+            { code: '1034', name: 'عبدالله الغامدي', role: 'student', permission: 'book_only' },
+            { code: '1035', name: 'عبدالرحمن طه', role: 'student', permission: 'book_only' },
+            { code: '1036', name: 'مشاري الشيخ', role: 'student', permission: 'book_only' },
+            { code: '1037', name: 'عبدالرحمن بغلف', role: 'student', permission: 'book_only' },
+            { code: '1038', name: 'رائد بامقابل', role: 'student', permission: 'book_only' },
+            { code: '1039', name: 'إياد قيمان', role: 'student', permission: 'book_only' },
+            { code: '1040', name: 'بتال شاه', role: 'student', permission: 'book_only' },
+            { code: '1041', name: 'الليث حمدان', role: 'student', permission: 'book_only' },
+            { code: '1042', name: 'أحمد دادا', role: 'student', permission: 'book_only' },
+            { code: '1043', name: 'معمر النقاش', role: 'student', permission: 'book_only' }
+        ];
+
+        let state = {
+            accounts: [],
+            queue: [],
+            counter: 0,
+            soundEnabled: true,
+            bookingMode: 'auto' // 'auto' | 'open' | 'closed'
+        };
+
+        let currentUser = null;
+        let pendingConfirm = null;
+
+        // التحقق مما إذا كان الحجز متاحاً حالياً حسب وضع الإدارة أو الوقت اليومي (5 م – 10 م)
+        function isBookingOpenNow() {
+            const mode = state.bookingMode || 'auto';
+            if (mode === 'open') return true;
+            if (mode === 'closed') return false;
+            const hour = new Date().getHours();
+            return hour >= 17 && hour < 22;
+        }
+
+        // تغيير وضع الحجز (للإداري فقط)
+        function setBookingMode(mode) {
+            if (!canManageAccounts(currentUser)) return;
+            if (!['auto', 'open', 'closed'].includes(mode)) return;
+            state.bookingMode = mode;
+            saveState();
+            renderAll();
+            const labels = {
+                auto: 'تم ضبط الحجز على الوضع التلقائي (5:00 م – 10:00 م)',
+                open: 'تم فتح الحجز يدوياً الآن',
+                closed: 'تم تقفيل الحجز يدوياً الآن'
+            };
+            showToast(labels[mode]);
+        }
+
+        // تحويل الأرقام العربية والفارسية إلى إنجليزية وتوحيد حالة الأحرف وحذف المسافات
+        function normalizeCode(raw) {
+            const arabic = '٠١٢٣٤٥٦٧٨٩';
+            const persian = '۰۱۲۳۴۵۶۷۸۹';
+            let str = String(raw || '').trim().replace(/\s+/g, '');
+            str = str.replace(/[٠-٩]/g, d => String(arabic.indexOf(d)));
+            str = str.replace(/[۰-۹]/g, d => String(persian.indexOf(d)));
+            return str.toUpperCase();
+        }
+
+        function escapeHtml(text) {
+            return String(text || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function isProtectedCode(code) {
+            const norm = normalizeCode(code);
+            return norm === '9000' || norm === 'ADMIN';
+        }
+
+        function normalizePermission(account) {
+            if (!account) return 'book_only';
+            if (isProtectedCode(account.code) || account.role === 'admin' || account.permission === 'edit_and_book') {
+                return 'edit_and_book';
+            }
+            if (account.role === 'teacher' || account.permission === 'queue_only') {
+                return 'queue_only';
+            }
+            return 'book_only';
+        }
+
+        // هل يملك الحساب صلاحية التحكم بالطابور (معلم أو إداري)
+        function canManageQueue(user) {
+            if (!user) return false;
+            const perm = normalizePermission(user);
+            return perm === 'queue_only' || perm === 'edit_and_book';
+        }
+
+        // هل يملك الحساب صلاحية إدارة الحسابات (إداري فقط)
+        function canManageAccounts(user) {
+            if (!user) return false;
+            return normalizePermission(user) === 'edit_and_book';
+        }
+
+        function canEdit(user) {
+            return canManageAccounts(user);
+        }
+
+        function getDefaultState() {
+            return {
+                accounts: DEFAULT_ACCOUNTS.map(a => ({ ...a })),
+                queue: [],
+                counter: 0,
+                soundEnabled: true,
+                bookingMode: 'auto'
+            };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    state = getDefaultState();
+                    saveState();
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                state = {
+                    accounts: Array.isArray(parsed.accounts) ? parsed.accounts : DEFAULT_ACCOUNTS.map(a => ({ ...a })),
+                    queue: Array.isArray(parsed.queue) ? parsed.queue : [],
+                    counter: typeof parsed.counter === 'number' ? parsed.counter : 0,
+                    soundEnabled: parsed.soundEnabled !== false,
+                    bookingMode: ['auto', 'open', 'closed'].includes(parsed.bookingMode) ? parsed.bookingMode : 'auto'
+                };
+
+                // تحديث كود المعلم القديم (8000) تلقائياً إلى الكود الجديد (8181)
+                let migrated = false;
+                state.accounts.forEach(acc => {
+                    if (normalizeCode(acc.code) === '8000' && (acc.role === 'teacher' || acc.permission === 'queue_only' || acc.name === 'معلم الحلقة')) {
+                        acc.code = '8181';
+                        acc.role = 'teacher';
+                        acc.permission = 'queue_only';
+                        migrated = true;
+                    }
+                });
+
+                // التأكد من وجود جميع الحسابات الافتراضية (المدير، المعلم 8181، والطلاب الـ 43)
+                DEFAULT_ACCOUNTS.forEach(defAcc => {
+                    const exists = state.accounts.some(a => normalizeCode(a.code) === normalizeCode(defAcc.code));
+                    if (!exists) {
+                        state.accounts.push({ ...defAcc });
+                        migrated = true;
+                    }
+                });
+
+                if (migrated) saveState();
+
+                // استعادة الجلسة الحالية إن وجدت (مع تحويل جلسة المعلم القديمة 8000 إلى 8181)
+                const savedSession = localStorage.getItem(SESSION_KEY);
+                if (savedSession) {
+                    const sessionCode = normalizeCode(savedSession) === '8000' ? '8181' : savedSession;
+                    const found = findAccountByCode(sessionCode);
+                    if (found) {
+                        currentUser = { ...found };
+                        if (sessionCode !== savedSession) {
+                            localStorage.setItem(SESSION_KEY, found.code);
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to load state:', e);
+                state = getDefaultState();
+                saveState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error('Failed to save state:', e);
+            }
+        }
+
+        function findAccountByCode(rawCode) {
+            const norm = normalizeCode(rawCode);
+            if (!norm) return null;
+            if (norm === 'ADMIN') {
+                return state.accounts.find(a => a.code === '9000' || a.role === 'admin') || DEFAULT_ACCOUNTS[0];
+            }
+            return state.accounts.find(a => normalizeCode(a.code) === norm) || null;
+        }
+
+        // نغمة تنبيه مدمجة عبر Web Audio API
+        function playChime() {
+            if (!state.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                [587.33, 880].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.18);
+                    gain.gain.setValueAtTime(0.14, now + i * 0.18);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.55);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.18);
+                    osc.stop(now + i * 0.18 + 0.55);
+                });
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            saveState();
+            updateSoundIcon();
+            showToast(state.soundEnabled ? 'تم تفعيل صوت التنبيه' : 'تم كتم صوت التنبيه');
+        }
+
+        function updateSoundIcon() {
+            const icon = document.getElementById('soundIcon');
+            if (icon) {
+                icon.className = state.soundEnabled
+                    ? 'fa-solid fa-volume-high'
+                    : 'fa-solid fa-volume-xmark opacity-60';
+            }
+        }
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastMsg').textContent = msg;
+            icon.className = isError
+                ? 'fa-solid fa-circle-exclamation text-red-300'
+                : 'fa-solid fa-circle-check text-[#fde68a]';
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 2800);
+        }
+
+        // تسجيل الدخول والخروج
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('loginCodeInput');
+            const errBox = document.getElementById('loginError');
+            const account = findAccountByCode(input.value);
+
+            if (!account) {
+                errBox.textContent = 'كود الحساب غير صحيح، يرجى المحاولة مرة أخرى.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            currentUser = { ...account };
+            try { localStorage.setItem(SESSION_KEY, account.code); } catch (err) {}
+            input.value = '';
+            syncAuthUI();
+            renderAll();
+            showToast(`أهلاً بك يا ${currentUser.name}`);
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            try { localStorage.removeItem(SESSION_KEY); } catch (err) {}
+            syncAuthUI();
+            renderAll();
+            showToast('تم تسجيل الخروج بنجاح');
+        }
+
+        function syncAuthUI() {
+            const loginView = document.getElementById('loginView');
+            const studentView = document.getElementById('studentView');
+            const adminView = document.getElementById('adminView');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const userInfo = document.getElementById('headerUserInfo');
+            const accountsTabBtn = document.getElementById('adminTab-accounts');
+            const bookingControlCard = document.getElementById('adminBookingControlCard');
+
+            if (!currentUser) {
+                loginView.classList.remove('hidden');
+                studentView.classList.add('hidden');
+                adminView.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+                logoutBtn.classList.remove('flex');
+                userInfo.classList.add('hidden');
+                userInfo.classList.remove('sm:flex');
+                return;
+            }
+
+            loginView.classList.add('hidden');
+            logoutBtn.classList.remove('hidden');
+            logoutBtn.classList.add('flex');
+            userInfo.classList.remove('hidden');
+            userInfo.classList.add('sm:flex');
+
+            const isManager = canManageAccounts(currentUser);
+            const isTeacher = !isManager && canManageQueue(currentUser);
+
+            document.getElementById('headerUserName').textContent = currentUser.name;
+            if (isManager) {
+                document.getElementById('headerUserRole').textContent = 'إداري • تحكم كامل';
+            } else if (isTeacher) {
+                document.getElementById('headerUserRole').textContent = 'معلم — تحكم بالدور فقط';
+            } else {
+                document.getElementById('headerUserRole').textContent = 'طالب • حجز فقط';
+            }
+
+            if (canManageQueue(currentUser)) {
+                studentView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                if (accountsTabBtn) {
+                    if (isManager) {
+                        accountsTabBtn.classList.remove('hidden');
+                    } else {
+                        accountsTabBtn.classList.add('hidden');
+                    }
+                }
+                if (bookingControlCard) {
+                    if (isManager) {
+                        bookingControlCard.classList.remove('hidden');
+                    } else {
+                        bookingControlCard.classList.add('hidden');
+                    }
+                }
+                switchAdminTab('queue');
+            } else {
+                adminView.classList.add('hidden');
+                studentView.classList.remove('hidden');
+                if (bookingControlCard) bookingControlCard.classList.add('hidden');
+            }
+        }
+
+        function switchAdminTab(tab) {
+            if (tab === 'accounts' && !canManageAccounts(currentUser)) {
+                tab = 'queue';
+            }
+            const qBtn = document.getElementById('adminTab-queue');
+            const aBtn = document.getElementById('adminTab-accounts');
+            const qPanel = document.getElementById('adminPanel-queue');
+            const aPanel = document.getElementById('adminPanel-accounts');
+
+            if (tab === 'queue') {
+                qPanel.classList.remove('hidden');
+                aPanel.classList.add('hidden');
+                qBtn.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-gradient-to-l from-[#064e3b] to-[#065f46] text-white border border-[#c8a24b]/40';
+                if (canManageAccounts(currentUser)) {
+                    aBtn.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-[#fbfaf5] text-[#0f291e] hover:bg-[#ecfdf5]';
+                } else {
+                    aBtn.classList.add('hidden');
+                }
+            } else {
+                aPanel.classList.remove('hidden');
+                qPanel.classList.add('hidden');
+                aBtn.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-gradient-to-l from-[#064e3b] to-[#065f46] text-white border border-[#c8a24b]/40';
+                qBtn.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-[#fbfaf5] text-[#0f291e] hover:bg-[#ecfdf5]';
+            }
+        }
+
+        // حجز دور للطالب
+        function bookTurn() {
+            if (!currentUser) return;
+            if (!isBookingOpenNow()) {
+                const msg = state.bookingMode === 'closed'
+                    ? 'تم إغلاق الحجز مؤقتاً من قبل الإدارة'
+                    : 'الحجز مغلق حالياً. يفتح يومياً من الساعة 5:00 مساءً إلى 10:00 مساءً';
+                showToast(msg, true);
+                return;
+            }
+            const existing = state.queue.find(q => q.code === currentUser.code && (q.status === 'waiting' || q.status === 'serving'));
+            if (existing) {
+                showToast(`لديك حجز نشط بالفعل برقم ${existing.number}`, true);
+                return;
+            }
+            const waitingAheadCount = state.queue.filter(q => q.status === 'waiting').length;
+            state.counter += 1;
+            const number = `#${String(state.counter).padStart(2, '0')}`;
+            const nowTime = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+            state.queue.push({
+                id: Date.now(),
+                number,
+                code: currentUser.code,
+                studentName: currentUser.name,
+                time: nowTime,
+                status: 'waiting'
+            });
+            saveState();
+            playChime();
+            renderAll();
+            const aheadMsg = waitingAheadCount === 0
+                ? 'أنت الأول في الدور'
+                : (waitingAheadCount === 1
+                    ? 'أمامك طالب واحد'
+                    : (waitingAheadCount === 2
+                        ? 'أمامك طالبان'
+                        : (waitingAheadCount <= 10
+                            ? `أمامك ${waitingAheadCount} طلاب`
+                            : `أمامك ${waitingAheadCount} طالباً`)));
+            showToast(`تم حجز دورك بنجاح! رقمك هو ${number} (${aheadMsg})`);
+        }
+
+        // حجز دور لطالب من قبل المعلم أو الإداري (يتجاوز قيد الوقت اليومي 5 م - 10 م)
+        function bookTurnForStudent() {
+            if (!canManageQueue(currentUser)) return;
+            const select = document.getElementById('teacherStudentSelect');
+            if (!select) return;
+            const code = normalizeCode(select.value);
+            if (!code) {
+                showToast('يرجى اختيار طالب من القائمة أولاً', true);
+                return;
+            }
+            const student = state.accounts.find(a => normalizeCode(a.code) === code && normalizePermission(a) === 'book_only');
+            if (!student) {
+                showToast('لم يتم العثور على حساب الطالب', true);
+                return;
+            }
+            const existing = state.queue.find(q => q.code === student.code && (q.status === 'waiting' || q.status === 'serving'));
+            if (existing) {
+                showToast(`الطالب ${student.name} لديه حجز نشط بالفعل برقم ${existing.number}`, true);
+                return;
+            }
+            state.counter += 1;
+            const number = `#${String(state.counter).padStart(2, '0')}`;
+            const nowTime = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+            state.queue.push({
+                id: Date.now(),
+                number,
+                code: student.code,
+                studentName: student.name,
+                time: nowTime,
+                status: 'waiting'
+            });
+            saveState();
+            playChime();
+            select.value = '';
+            renderAll();
+            showToast(`تم حجز الدور رقم ${number} للطالب ${student.name} بنجاح`);
+        }
+
+        // تحكم الإدارة والمعلم بالطابور
+        function callNext() {
+            if (!canManageQueue(currentUser)) return;
+            state.queue.forEach(q => {
+                if (q.status === 'serving') q.status = 'completed';
+            });
+            const next = state.queue.find(q => q.status === 'waiting');
+            if (!next) {
+                saveState();
+                renderAll();
+                showToast('لا يوجد طلاب في الانتظار حالياً', true);
+                return;
+            }
+            next.status = 'serving';
+            saveState();
+            playChime();
+            renderAll();
+            showToast(`جاري استدعاء ${next.number} - ${next.studentName}`);
+        }
+
+        function completeCurrent() {
+            if (!canManageQueue(currentUser)) return;
+            const current = state.queue.find(q => q.status === 'serving');
+            if (!current) {
+                showToast('لا يوجد دور جاري لإتمامه', true);
+                return;
+            }
+            current.status = 'completed';
+            saveState();
+            renderAll();
+            showToast(`تم إتمام الدور ${current.number}`);
+        }
+
+        function returnCurrentToWaiting() {
+            if (!canManageQueue(currentUser)) return;
+            const current = state.queue.find(q => q.status === 'serving');
+            if (!current) {
+                showToast('لا يوجد دور جاري لإعادته', true);
+                return;
+            }
+            current.status = 'waiting';
+            saveState();
+            renderAll();
+            showToast(`تمت إعادة ${current.number} إلى الانتظار`);
+        }
+
+        function setTurnStatus(id, status) {
+            if (!canManageQueue(currentUser)) return;
+            if (status === 'serving') {
+                state.queue.forEach(q => {
+                    if (q.status === 'serving') q.status = 'completed';
+                });
+            }
+            const turn = state.queue.find(q => q.id === id);
+            if (!turn) return;
+            turn.status = status;
+            saveState();
+            if (status === 'serving') playChime();
+            renderAll();
+        }
+
+        function deleteTurn(id) {
+            if (!canManageQueue(currentUser)) return;
+            state.queue = state.queue.filter(q => q.id !== id);
+            saveState();
+            renderAll();
+            showToast('تم حذف الدور');
+        }
+
+        // إدارة الحسابات (إداري فقط)
+        function handleAddAccount(e) {
+            e.preventDefault();
+            if (!canManageAccounts(currentUser)) return;
+            const nameInput = document.getElementById('newAccName');
+            const codeInput = document.getElementById('newAccCode');
+            const permSelect = document.getElementById('newAccPerm');
+
+            const name = nameInput.value.trim();
+            const code = normalizeCode(codeInput.value);
+            const rawPerm = permSelect.value;
+            const permission = (rawPerm === 'edit_and_book' || rawPerm === 'queue_only') ? rawPerm : 'book_only';
+            const role = permission === 'edit_and_book' ? 'admin' : (permission === 'queue_only' ? 'teacher' : 'student');
+
+            if (!name || !code) return;
+            if (state.accounts.some(a => normalizeCode(a.code) === code)) {
+                showToast('هذا الكود مستخدم مسبقاً', true);
+                return;
+            }
+
+            state.accounts.push({ code, name, role, permission });
+            saveState();
+            nameInput.value = '';
+            codeInput.value = '';
+            permSelect.value = 'book_only';
+            renderAll();
+            showToast(`تم إضافة حساب ${name}`);
+        }
+
+        function toggleAccountPermission(code) {
+            if (!canManageAccounts(currentUser)) return;
+            if (isProtectedCode(code)) {
+                showToast('لا يمكن تعديل صلاحيات حساب المدير العام', true);
+                return;
+            }
+            const acc = state.accounts.find(a => a.code === code);
+            if (!acc) return;
+            const currentPerm = normalizePermission(acc);
+            const nextPerm = currentPerm === 'book_only'
+                ? 'queue_only'
+                : (currentPerm === 'queue_only' ? 'edit_and_book' : 'book_only');
+            acc.permission = nextPerm;
+            acc.role = nextPerm === 'edit_and_book' ? 'admin' : (nextPerm === 'queue_only' ? 'teacher' : 'student');
+            saveState();
+            renderAll();
+            showToast(`تم تحديث صلاحية ${acc.name}`);
+        }
+
+        function copyCode(code) {
+            const temp = document.createElement('textarea');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(`تم نسخ الكود: ${code}`);
+            } catch (e) {
+                showToast(`الكود: ${code}`);
+            }
+            document.body.removeChild(temp);
+        }
+
+        function deleteAccount(code) {
+            if (!canManageAccounts(currentUser)) return;
+            if (isProtectedCode(code)) {
+                showToast('حساب المدير العام محمي من الحذف', true);
+                return;
+            }
+            state.accounts = state.accounts.filter(a => a.code !== code);
+            saveState();
+            renderAll();
+            showToast('تم حذف الحساب');
+        }
+
+        // نافذة التأكيد
+        function openConfirmModal(type, targetId = null) {
+            if (type === 'clear_queue' && !canManageQueue(currentUser)) return;
+            pendingConfirm = { type, targetId };
+            const title = document.getElementById('confirmModalTitle');
+            const text = document.getElementById('confirmModalText');
+
+            if (type === 'cancel_my_turn') {
+                title.textContent = 'إلغاء الحجز؟';
+                text.textContent = 'هل أنت متأكد من رغبتك في إلغاء دورك الحالي من الطابور؟';
+            } else {
+                title.textContent = 'تصفير الطابور؟';
+                text.textContent = 'سيتم حذف جميع الأدوار الحالية مع الإبقاء على حسابات الطلاب.';
+            }
+
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            pendingConfirm = null;
+            const modal = document.getElementById('confirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executeConfirm() {
+            if (!pendingConfirm) return;
+            const { type, targetId } = pendingConfirm;
+            closeConfirmModal();
+
+            if (type === 'cancel_my_turn') {
+                state.queue = state.queue.filter(q => q.id !== targetId);
+                saveState();
+                renderAll();
+                showToast('تم إلغاء الحجز بنجاح');
+            } else if (type === 'clear_queue') {
+                if (!canManageQueue(currentUser)) return;
+                state.queue = [];
+                state.counter = 0;
+                saveState();
+                renderAll();
+                showToast('تم تصفير الطابور بنجاح');
+            }
+        }
+
+        // رسم جميع الواجهات
+        function renderAll() {
+            const waiting = state.queue.filter(q => q.status === 'waiting');
+            const serving = state.queue.find(q => q.status === 'serving');
+            const completed = state.queue.filter(q => q.status === 'completed');
+
+            const statusBadge = {
+                waiting: '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#fef3c7] text-[#b45309] border border-[#fde68a] whitespace-nowrap">بالانتظار</span>',
+                serving: '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#065f46] text-white whitespace-nowrap">جاري التسميع</span>',
+                completed: '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#f1f5f9] text-[#475569] border border-[#e2e8e4] whitespace-nowrap">مكتمل</span>'
+            };
+
+            // لوحة الطالب
+            if (currentUser) {
+                document.getElementById('studentNameDisplay').textContent = currentUser.name;
+                document.getElementById('studentCodeDisplay').textContent = currentUser.code;
+
+                const bookingOpen = isBookingOpenNow();
+                const statusEl = document.getElementById('studentBookingStatus');
+                if (statusEl) {
+                    if (bookingOpen) {
+                        statusEl.innerHTML = `
+                            <div class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[#ecfdf5] border border-[#a7f3d0] text-[#065f46] text-xs sm:text-sm font-bold">
+                                <i class="fa-solid fa-circle-check text-[#047857]"></i>
+                                <span>الحجز متاح الآن ${state.bookingMode === 'open' ? '(مفتوح من الإدارة)' : '(5:00 م – 10:00 م)'}</span>
+                            </div>
+                        `;
+                    } else {
+                        const closedNote = state.bookingMode === 'closed'
+                            ? 'الحجز مغلق حالياً، ويُفتح الحجز يومياً الساعة 5:00 مساءً وحتى الساعة 10:00 مساءً.'
+                            : 'الحجز مغلق حالياً، ويُفتح الحجز يومياً الساعة 5:00 مساءً وحتى الساعة 10:00 مساءً.';
+                        statusEl.innerHTML = `
+                            <div class="text-center px-4 py-3.5 rounded-2xl bg-[#fffbeb] border-2 border-[#fde68a] text-[#b45309] space-y-1 shadow-sm">
+                                <p class="text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-lock text-[#d97706]"></i>
+                                    <span>الحجز مغلق — يفتح الساعة 5:00 مساءً</span>
+                                </p>
+                                <p class="text-xs sm:text-sm font-medium text-[#92400e]">${closedNote}</p>
+                            </div>
+                        `;
+                    }
+                }
+
+                const bookingArea = document.getElementById('studentBookingArea');
+                const myActiveTurn = state.queue.find(q => q.code === currentUser.code && (q.status === 'waiting' || q.status === 'serving'));
+
+                if (myActiveTurn) {
+                    const waitingIndex = waiting.findIndex(q => q.id === myActiveTurn.id);
+                    const positionText = myActiveTurn.status === 'serving'
+                        ? 'دورك الآن — تفضل بالتسميع'
+                        : (waitingIndex >= 0 ? `ترتيبك في الانتظار: رقم ${waitingIndex + 1} من ${waiting.length}` : 'قيد الانتظار');
+                    bookingArea.innerHTML = `
+                        <div class=
